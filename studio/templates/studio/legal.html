@@ -1,0 +1,14 @@
+{% extends "studio/base.html" %}
+{% block content %}
+<section class="interior section">
+  <div class="wrap prose">
+    <a class="secondary-link" href="{{ paths.home }}">← {{ copy.back }}</a><h1>{{ heading }}</h1>
+    {% if document == "imprint" %}{% include "studio/operator.html" %}{% endif %}
+    {% for heading,body in sections %}<h2>{{ heading }}</h2><p>{{ body }}</p>{% endfor %}
+    {% if document == "privacy" or document == "withdrawal" %}{% include "studio/operator.html" %}{% endif %}
+    {% if document == "imprint" %}<p><a href="{{ operator.source }}">reglerproductions.com ↗</a></p>{% endif %}
+    {% if document == "withdrawal" %}<a class="button" href="{{ paths.withdraw }}">{{ copy.withdraw }}</a>{% endif %}
+    {% if document == "terms" %}<div class="actions"><a class="button" href="{{ paths.cancel }}">{{ copy.cancel }}</a><a class="button button-outline" href="{{ paths.withdraw }}">{{ copy.withdraw }}</a></div>{% endif %}
+  </div>
+</section>
+{% endblock %}

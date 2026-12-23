@@ -1,0 +1,112 @@
+{% extends "studio/base.html" %}{% load static %}
+{% block scripts %}
+<script src="{% static 'studio/vendor/gsap.min.js' %}" defer></script>
+<script src="{% static 'studio/vendor/ScrollTrigger.min.js' %}" defer></script>
+<script src="{% static 'studio/motion.js' %}" defer></script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="live-dot"></span>{{ copy.hero_top }}</p>
+      <h1>{{ copy.hero_line }}<br><em>{{ copy.hero_accent }}</em></h1>
+      <p class="hero-description">{{ copy.hero_body }}</p>
+      <div class="actions">
+        <a class="button" href="{{ paths.booking }}">{{ copy.book }} <span aria-hidden="true">↗</span></a>
+        <a class="secondary-link" href="#courses">{{ copy.explore }} <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <img src="{% static 'studio/images/engineering-studio-1200.jpg' %}" srcset="{% static 'studio/images/engineering-studio-720.jpg' %} 720w, {% static 'studio/images/engineering-studio-1200.jpg' %} 1200w" sizes="(max-width: 760px) 94vw, 48vw" width="1200" height="900" fetchpriority="high" alt="">
+      <figcaption>{{ copy.hero_note }}</figcaption>
+    </figure>
+  </div>
+  <div class="wrap hero-meta"><span>{{ copy.ages }}</span><span>OpenAI Codex <b>·</b> Claude Code <b>·</b> Microsoft Foundry <b>·</b> Unity</span></div>
+</section>
+<section class="courses section" id="courses">
+  <div class="wrap">
+    <div class="section-heading"><h2>{{ copy.course_head }}</h2><p>{{ copy.course_intro }}</p></div>
+    <div class="course-grid">
+      {% for course in courses %}{% include "studio/course_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+<section class="career-section" aria-labelledby="career-heading">
+  <div class="wrap career-grid">
+    <div>
+      <h2 id="career-heading">{{ copy.career_heading }}</h2>
+      <p>{{ copy.career_intro }}</p>
+      <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">{{ copy.career_source }} ↗</a>
+    </div>
+    <div class="career-examples">
+      {% for heading,body in copy.career_examples %}
+      <article><h3>{{ heading }}</h3><p>{{ body }}</p></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="lesson-section section" id="lessons">
+  <div class="wrap lesson-grid">
+    <div class="lesson-copy">
+      <p class="eyebrow"><span class="live-dot"></span>{{ copy.lessons }}</p>
+      <h2>{{ copy.lesson_head }}</h2>
+      <p class="lesson-lead" data-text-motion>{{ copy.lesson_intro }}</p>
+      <a class="button button-dark" href="{{ paths.booking }}">{{ copy.book }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="lesson-steps">
+      {% for heading,body in copy.lesson_steps %}
+      <details name="lesson-steps"{% if forloop.first %} open{% endif %}>
+        <summary><span>{{ heading }}</span><span class="plus" aria-hidden="true"></span></summary>
+        <p>{{ body }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="section about-section" id="about">
+  <div class="wrap about-grid">
+    <div class="about-card">
+      <p class="eyebrow">{{ copy.about_role }}</p>
+      <h2>{{ copy.about_title }}</h2>
+      <p>{{ copy.about_body }}</p>
+      <div class="actions about-links"><a href="{{ links.linkedin }}">LinkedIn ↗</a><a href="{{ links.github }}">GitHub ↗</a><a href="{{ links.company }}">{{ copy.company_site }} ↗</a></div>
+      <a class="button button-outline" href="{{ paths.certificates }}">{{ copy.certificates }} <span aria-hidden="true">↗</span></a>
+    </div>
+    <aside class="play-card" id="devforge">
+      <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>devforge</span></div>
+      <img src="{% static 'studio/images/software.webp' %}" width="494" height="614" loading="lazy" alt="" data-picture-motion>
+      <div class="play-copy">
+        <h2>{{ copy.play_head }}</h2><p>{{ copy.play_body }}</p>
+        <div class="actions"><a class="button button-small" href="{{ links.devforge }}">{{ copy.open_devforge }} <span aria-hidden="true">↗</span></a><a href="{{ links.devforge_repo }}">{{ copy.source_code }} ↗</a></div>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section plans-section" id="plans">
+  <div class="wrap">
+    <div class="section-heading"><h2>{{ copy.plans_head }}</h2><p>{{ copy.plans_intro }}</p></div>
+    <div class="plan-grid">
+      {% for plan in plans %}
+      <article class="plan">
+        <h3>{{ plan.title }}</h3>
+        <p class="plan-number">{{ plan.hours }} <span>{{ copy.hours_month }}</span></p>
+        {% if plan.price %}<p class="plan-price">{{ plan.price }} / {% if lang == "de" %}Monat{% else %}month{% endif %}</p>{% endif %}
+        <p>{{ plan.summary }}</p>
+        <a class="button button-outline" href="{{ paths.booking }}?hours={{ plan.hours }}">{{ copy.choose }} <span aria-hidden="true">↗</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    {% if session_minutes %}<p>{% if lang == "de" %}Eine Unterrichtsstunde dauert {{ session_minutes }} Minuten.{% else %}One lesson hour lasts {{ session_minutes }} minutes.{% endif %}</p>{% endif %}
+    <a class="secondary-link dark-link" href="{{ paths.booking }}?hours=extra">{{ copy.extras }} ↗</a>
+  </div>
+</section>
+<section class="section faq-section">
+  <div class="wrap faq-grid">
+    <h2>{{ copy.faq_head }}</h2>
+    <div>{% for heading,body in copy.faq %}<details name="faq"><summary><span>{{ heading }}</span><span class="plus" aria-hidden="true"></span></summary><p>{{ body }}</p></details>{% endfor %}</div>
+  </div>
+</section>
+<section class="final-section">
+  <div class="wrap final-grid"><div><h2>{{ copy.final_title }}</h2><p>{{ copy.final_body }}</p></div><a class="button button-dark" href="{{ paths.booking }}">{{ copy.book }} <span aria-hidden="true">↗</span></a></div>
+</section>
+{% endblock %}

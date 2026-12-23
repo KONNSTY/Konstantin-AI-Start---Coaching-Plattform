@@ -1,0 +1,52 @@
+{% extends "studio/base.html" %}
+{% block content %}
+<section class="interior section">
+  <div class="wrap form-grid">
+    <div class="form-intro">
+      <a class="secondary-link" href="{{ paths.home }}">← {{ copy.back }}</a>
+      <h1>{{ heading }}</h1>
+      <p>{{ intro }}</p>
+      {% if booking_form %}
+        <ul class="form-facts"><li>{{ copy.hero_top }}</li><li>{{ copy.ages }}</li><li>{% if lang == "de" %}Kostenpflichtige Buchung für 16- und 17-Jährige durch Erziehungsberechtigte{% else %}A parent or guardian handles paid bookings for 16- and 17-year-olds{% endif %}</li></ul>
+      {% endif %}
+    </div>
+    <div class="form-panel">
+      {% if form %}
+      <form method="post">
+        {% csrf_token %}
+        {% if form.errors %}<p class="error-banner" role="alert">{% if lang == "de" %}Bitte prüfe deine Angaben.{% else %}Please check the information you entered.{% endif %}</p>{% endif %}
+        {{ form.as_div }}
+        {% if booking_form or notice_kind %}
+          <p class="form-note">{% if lang == "de" %}Wie wir deine Angaben verarbeiten, steht im{% else %}See how we handle your information in the{% endif %}
+            {% for label,url in paths.legal %}{% if label == copy.legal.privacy %}<a href="{{ url }}">{{ label }}</a>.{% endif %}{% endfor %}
+          </p>
+        {% endif %}
+        <button type="submit" class="button">{{ action }}</button>
+      </form>
+      {% elif account %}
+      <form action="{{ paths.logout }}" method="post">{% csrf_token %}<button type="submit" class="button">{% if lang == "de" %}Abmelden{% else %}Sign out{% endif %}</button></form>
+      {% elif receipt_reference %}
+      <p>{{ receipt_reference }}</p><p><time datetime="{{ received_date|date:'c' }}">{{ received_date|date:'d.m.Y H:i T' }}</time></p>
+      <a class="button" href="{{ paths.notice_download }}">{% if lang == "de" %}Eingangsbestätigung herunterladen{% else %}Download your receipt{% endif %}</a>
+      {% else %}
+      <a class="button" href="{{ paths.home }}">{{ copy.back }} ↗</a>
+      {% endif %}
+    </div>
+    {% if sandbox %}
+      <section class="form-panel test-checkout">
+        <h2>{% if lang == "de" %}Stripe und PayPal im Testmodus{% else %}Stripe and PayPal sandbox{% endif %}</h2>
+        <p>{% if lang == "de" %}Verwende ausschließlich Testdaten. Hier wird kein Unterricht gebucht.{% else %}Use test details only. This does not book lessons.{% endif %}</p>
+        {% for plan in sandbox %}
+          <form action="{{ paths.checkout }}" method="post">
+            {% csrf_token %}<input type="hidden" name="hours" value="{{ plan.hours }}">
+            <fieldset><legend>{{ plan.hours }} {{ copy.hours_month }} · {{ plan.price }}</legend>
+              <label class="checkbox" for="adult-{{ plan.hours }}"><input id="adult-{{ plan.hours }}" name="adult" type="checkbox" value="yes" required>{% if lang == "de" %}Ich bin mindestens 18 Jahre alt.{% else %}I am at least 18 years old.{% endif %}</label>
+              <div class="actions">{% for provider in plan.providers %}<button type="submit" class="button button-small" name="provider" value="{{ provider }}">{% if provider == "paypal" %}PayPal{% else %}Stripe{% endif %} ↗</button>{% endfor %}</div>
+            </fieldset>
+          </form>
+        {% endfor %}
+      </section>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "studio/base.html" %}
+{% block content %}
+<section class="interior section"><div class="wrap prose">
+  <a class="secondary-link" href="{{ paths.home }}#about">← {{ copy.about }}</a><h1>{{ heading }}</h1>
+  <p>{% if lang == "de" %}Meine Weiterbildung verbindet Spieleentwicklung, Animation und visuelle Effekte. Das hilft mir im Unterricht, wenn aus Code etwas Spielbares werden soll.{% else %}My training spans game development, animation and visual effects. Each comes in useful when we turn a bit of code into something playable.{% endif %}</p>
+  <ul class="credential-list">
+    <li><strong>CG Spectrum</strong><span>3D Animator Specialization Industry Certificate</span></li>
+    <li><strong>CG Spectrum</strong><span>Advanced Compositing in Nuke · Foundations of VFX</span></li>
+    <li><strong>M3DS Academy</strong><span>Unreal Game Developer Academy</span></li>
+    <li><strong>Google · Microsoft · IBM</strong><span>{% if lang == "de" %}Weitere Zertifikate{% else %}Additional certificates{% endif %}</span></li>
+  </ul>
+  <div class="actions"><a href="{{ links.linkedin }}details/certifications/" class="button">LinkedIn ↗</a><a href="{{ links.github }}">GitHub ↗</a></div>
+</div></section>
+{% endblock %}
