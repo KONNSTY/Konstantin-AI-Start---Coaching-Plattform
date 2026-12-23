@@ -361,9 +361,24 @@ p {
   color: var(--muted);
   font-size: 0.93rem;
 }
-.hero-meta b {
+.hero-tools {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.55rem;
+  row-gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hero-tools li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.hero-tools li + li::before {
+  content: "·" / "";
   color: var(--lime);
-  padding-inline: 0.28rem;
+  font-weight: 700;
 }
 .courses,
 .plans-section,
@@ -559,7 +574,14 @@ details[open] .plus::after {
   background: #171b2a;
 }
 .about-grid {
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+}
+.about-portrait {
+  width: min(100%, 26rem);
+  justify-self: end;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  overflow: hidden;
 }
 .about-card .eyebrow {
   color: var(--lime);
@@ -578,8 +600,12 @@ details[open] .plus::after {
   overflow: hidden;
   border-radius: 0.65rem;
   align-self: stretch;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 0.45fr) minmax(0, 1fr);
 }
 .terminal-bar {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 0.36rem;
@@ -604,11 +630,13 @@ details[open] .plus::after {
   margin-left: 0.4rem;
 }
 .play-card img {
-  height: clamp(8rem, 17vw, 14rem);
+  height: 100%;
+  max-height: clamp(8rem, 17vw, 14rem);
   object-fit: cover;
   object-position: 50% 42%;
 }
 .play-copy {
+  align-self: center;
   padding: clamp(1.15rem, 3vw, 2rem);
 }
 .play-copy h2 {
@@ -1047,6 +1075,10 @@ details[open] .plus::after {
   color: var(--muted);
   margin-block: 0.85rem;
 }
+.career-section .career-evidence {
+  font-size: 0.95rem;
+  margin-top: 1.25rem;
+}
 .career-section a {
   color: var(--lime);
 }
@@ -1069,5 +1101,14 @@ details[open] .plus::after {
 @media (max-width: 47.5rem) {
   .career-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .about-portrait {
+    justify-self: start;
+  }
+  .play-card {
+    display: block;
+  }
+  .play-card img {
+    height: clamp(8rem, 26vw, 14rem);
   }
 }

@@ -21,14 +21,18 @@
       <figcaption>{{ copy.hero_note }}</figcaption>
     </figure>
   </div>
-  <div class="wrap hero-meta"><span>{{ copy.ages }}</span><span>OpenAI Codex <b>·</b> Claude Code <b>·</b> Microsoft Foundry <b>·</b> Unity</span></div>
-</section>
-<section class="courses section" id="courses">
-  <div class="wrap">
-    <div class="section-heading"><h2>{{ copy.course_head }}</h2><p>{{ copy.course_intro }}</p></div>
-    <div class="course-grid">
-      {% for course in courses %}{% include "studio/course_card.html" %}{% endfor %}
-    </div>
+  <div class="wrap hero-meta">
+    <span>{{ copy.ages }}</span>
+    <ul class="hero-tools" role="list">
+      <li>OpenAI Codex</li>
+      <li>Claude Code</li>
+      <li>Microsoft Foundry</li>
+      <li>Unity</li>
+      <li>Grok Build ({% if lang == "de" %}ehemals{% else %}formerly{% endif %} Cursor)</li>
+      <li>Python, FastAPI &amp; Django</li>
+      <li>Node.js &amp; Express.js</li>
+      <li>Figma</li>
+    </ul>
   </div>
 </section>
 <section class="career-section" aria-labelledby="career-heading">
@@ -36,12 +40,20 @@
     <div>
       <h2 id="career-heading">{{ copy.career_heading }}</h2>
       <p>{{ copy.career_intro }}</p>
-      <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">{{ copy.career_source }} ↗</a>
+      <p class="career-evidence">{{ copy.career_evidence }} <a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">{{ copy.career_source }} ↗</a></p>
     </div>
     <div class="career-examples">
       {% for heading,body in copy.career_examples %}
       <article><h3>{{ heading }}</h3><p>{{ body }}</p></article>
       {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="courses section" id="courses">
+  <div class="wrap">
+    <div class="section-heading"><h2>{{ copy.course_head }}</h2><p>{{ copy.course_intro }}</p></div>
+    <div class="course-grid">
+      {% for course in courses %}{% include "studio/course_card.html" %}{% endfor %}
     </div>
   </div>
 </section>
@@ -63,15 +75,21 @@
     </div>
   </div>
 </section>
-<section class="section about-section" id="about">
+<section class="section about-section" id="about" aria-labelledby="about-heading">
   <div class="wrap about-grid">
     <div class="about-card">
       <p class="eyebrow">{{ copy.about_role }}</p>
-      <h2>{{ copy.about_title }}</h2>
+      <h2 id="about-heading">{{ copy.about_title }}</h2>
       <p>{{ copy.about_body }}</p>
       <div class="actions about-links"><a href="{{ links.linkedin }}">LinkedIn ↗</a><a href="{{ links.github }}">GitHub ↗</a><a href="{{ links.company }}">{{ copy.company_site }} ↗</a></div>
       <a class="button button-outline" href="{{ paths.certificates }}">{{ copy.certificates }} <span aria-hidden="true">↗</span></a>
     </div>
+    <figure class="about-portrait">
+      <img src="{% static 'studio/images/paul-konstantin-regler-720.jpg' %}"
+           srcset="{% static 'studio/images/paul-konstantin-regler-400.jpg' %} 400w, {% static 'studio/images/paul-konstantin-regler-720.jpg' %} 720w"
+           sizes="(max-width: 760px) 90vw, (max-width: 1100px) 37vw, 416px"
+           width="720" height="720" loading="lazy" decoding="async" alt="{{ copy.about_title }}">
+    </figure>
     <aside class="play-card" id="devforge">
       <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>devforge</span></div>
       <img src="{% static 'studio/images/software.webp' %}" width="494" height="614" loading="lazy" alt="" data-picture-motion>

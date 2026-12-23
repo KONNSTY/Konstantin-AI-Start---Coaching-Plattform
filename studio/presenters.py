@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.shortcuts import render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils.html import json_script
 
@@ -80,6 +81,7 @@ def schema_for(lang, course=None):
         "@type": "Person",
         "@id": base + "/#konstantin",
         "name": "Paul Konstantin Regler",
+        "image": base + static("studio/images/paul-konstantin-regler-720.jpg"),
         "jobTitle": "Full-stack developer and AI tutor",
         "sameAs": [LINKS[key] for key in ("linkedin", "github", "company")],
     }

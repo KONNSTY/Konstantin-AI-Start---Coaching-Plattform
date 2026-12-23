@@ -12,7 +12,7 @@ uv run python manage.py migrate
 uv run python manage.py runserver 127.0.0.1:8766
 ```
 
-[Deutsche Vorschau](http://127.0.0.1:8766/) · [English preview](http://127.0.0.1:8766/en/) · [Figma-Design](https://www.figma.com/design/dBnFJEQ1xgjyYwMmhvybKX?node-id=4-2)
+[Deutsche Vorschau](http://127.0.0.1:8766/) · [English preview](http://127.0.0.1:8766/en/) · [Figma-Design](https://www.figma.com/design/dBnFJEQ1xgjyYwMmhvybKX?node-id=5-2)
 
 Bei einem iCloud-Ordner lässt sich die virtuelle Umgebung lokal halten. Vor `uv sync` beispielsweise `UV_PROJECT_ENVIRONMENT="$HOME/.cache/konstantin-ai-start/venv"` und `PYTHONPYCACHEPREFIX="$HOME/.cache/konstantin-ai-start/pycache"` exportieren.
 

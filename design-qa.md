@@ -29,3 +29,9 @@ Der erste Browserlauf zeigte einen um 19 px überstehenden Footer-Link bei 320 p
 Chrome und Playwright wurden bei 320, 390, 768, 1024 und 1440 CSS-Pixeln geprüft. Getestet wurden Tastaturbedienung des Menüs, Sprachwechsel, FAQ, Kursauswahl, Vorauswahl im Formular, Absenden einer Terminanfrage, Widerrufsformular und Download des Belegs. GSAP und ScrollTrigger liefen bei normaler Bewegungseinstellung. Die verglichenen Screenshots wurden statisch aufgenommen. Keine JavaScript-Seitenfehler oder fehlgeschlagenen lokalen Anfragen im Browserlauf. axe meldete auf der Desktop- und Mobilstartseite und im Terminformular keine Verstöße für die geprüften WCAG-A/AA-Regeln.
 
 Weitere Browser, echte Provider-Zahlungen und die SMTP-Zustellung waren nicht Teil dieses lokalen Browserlaufs.
+
+## Aktualisierung: KI für die Karriere und Profil
+
+Die [aktualisierte Figma-Startseite](https://www.figma.com/design/dBnFJEQ1xgjyYwMmhvybKX?node-id=5-2) stellt die berufliche Vorbereitung an den Anfang. Die [Mobilansicht](https://www.figma.com/design/dBnFJEQ1xgjyYwMmhvybKX?node-id=5-444) und das [Terminformular](https://www.figma.com/design/dBnFJEQ1xgjyYwMmhvybKX?node-id=5-888) wurden ebenfalls neu importiert.
+
+In Chrome wurden Startseite, Abschnittsfolge, vollständiger Profilname, geladene Porträtdatei und horizontale Breite bei 320, 390, 768 und 1440 CSS-Pixeln auf Deutsch und Englisch geprüft. Die deutsche Startseite war im axe-Test bei 390 und 1440 CSS-Pixeln frei von Verstößen für die geprüften WCAG-A/AA-Regeln. Die Browseraufnahmen `start-390.png`, `start-1440.png`, `profil-390.png` und `profil-1440.png` liegen im Unterordner `career-profile` der Visualisierungsartefakte.

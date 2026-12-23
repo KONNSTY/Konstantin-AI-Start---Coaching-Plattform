@@ -112,9 +112,9 @@ def role_login(request, lang, role):
         form,
         action="Anmelden" if german else "Sign in",
         alternate=local_path("en" if german else "de", f"{role}_login"),
-        intro="Zugangsdaten erhältst du von Konstantin."
+        intro="Zugangsdaten erhältst du von Paul Konstantin Regler."
         if german
-        else "Konstantin supplies your login details.",
+        else "Paul Konstantin Regler supplies your login details.",
     )
 
 
