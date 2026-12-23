@@ -18,6 +18,8 @@ Bei einem iCloud-Ordner lässt sich die virtuelle Umgebung lokal halten. Vor `uv
 
 ## Bedienung
 
+- Die zweisprachige Zertifikatsseite zeigt die Originalnachweise von Coursera als responsive Galerie. Jede Vorschau führt zum Originalzertifikat; die Verifizierungslinks führen zur offiziellen Kursbestätigung.
+
 - Terminanfragen und Vertragserklärungen sind im Django-Admin sichtbar. Zuerst `uv run python manage.py createsuperuser` ausführen. Zur Vorschau werden keine Bestätigungsmails verschickt. Eine Vertragserklärung hat immer einen Textbeleg zum Herunterladen. Wenn SMTP konfiguriert ist, verschickt Django die Bestätigung nach dem Speichern. Fehlgeschlagene Bestätigungen kannst du mit `uv run python manage.py retry_notice_confirmations` erneut senden. Den Befehl jeweils in einem einzelnen Wartungsjob ausführen.
 - Im Admin die Gruppen `student` und `teacher` anlegen und die jeweiligen Nutzer zuordnen. Der Rollenlogin prüft die Gruppe serverseitig. Dashboards kommen in einer späteren Ausbaustufe.
 - 4, 8 und 12 Monatsstunden lassen sich anfragen, ebenso Zusatzstunden zu einem bestehenden Abo ab 4 Monatsstunden. Beträge in EUR-Cent und Stundendauer werden erst nach Konfiguration angezeigt. Für 16- und 17-Jährige schließt ein Elternteil oder ein anderer Erziehungsberechtigter kostenpflichtige Verträge.

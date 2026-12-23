@@ -1,0 +1,39 @@
+{% load static %}
+<section class="certificate-gallery" aria-labelledby="coursera-certificates-title">
+  <h2 id="coursera-certificates-title">{% if lang == "de" %}Coursera-Zertifikate{% else %}Coursera certificates{% endif %}</h2>
+  <div class="certificate-grid">
+    <article class="certificate-card">
+      <a class="certificate-preview" href="https://www.coursera.org/account/accomplishments/certificate/89NXYNC2WMOK">
+        <img src="{% static 'studio/images/certificates/claude-code.png' %}" alt="Building Apps and AI Agents with Claude Code — Dr. Ryan Ahmed" width="792" height="612" loading="lazy">
+      </a>
+      <div class="certificate-details">
+        <p class="certificate-issuer">Dr. Ryan Ahmed · Coursera</p>
+        <h3>Building Apps and AI Agents with Claude Code</h3>
+        <time datetime="2026-12-01">{% if lang == "de" %}1. Dezember 2026{% else %}December 1, 2026{% endif %}</time>
+        <a class="secondary-link" href="https://www.coursera.org/account/accomplishments/verify/89NXYNC2WMOK">{% if lang == "de" %}Zertifikat verifizieren{% else %}Verify certificate{% endif %} ↗</a>
+      </div>
+    </article>
+    <article class="certificate-card">
+      <a class="certificate-preview" href="https://www.coursera.org/account/accomplishments/certificate/I63P7RD7ON84">
+        <img src="{% static 'studio/images/certificates/google-prompts.png' %}" alt="Design Prompts for Everyday Work Tasks — Google" width="792" height="612" loading="lazy">
+      </a>
+      <div class="certificate-details">
+        <p class="certificate-issuer">Google · Coursera</p>
+        <h3>Design Prompts for Everyday Work Tasks</h3>
+        <time datetime="2026-11-25">{% if lang == "de" %}25. November 2026{% else %}November 25, 2026{% endif %}</time>
+        <a class="secondary-link" href="https://www.coursera.org/account/accomplishments/verify/I63P7RD7ON84">{% if lang == "de" %}Zertifikat verifizieren{% else %}Verify certificate{% endif %} ↗</a>
+      </div>
+    </article>
+    <article class="certificate-card">
+      <a class="certificate-preview" href="https://www.coursera.org/account/accomplishments/certificate/GELVLSLDGMVP">
+        <img src="{% static 'studio/images/certificates/azure-generative-ai.png' %}" alt="Getting started with generative AI in Azure — Microsoft" width="792" height="612" loading="lazy">
+      </a>
+      <div class="certificate-details">
+        <p class="certificate-issuer">Microsoft · Coursera</p>
+        <h3>Getting started with generative AI in Azure</h3>
+        <time datetime="2026-11-23">{% if lang == "de" %}23. November 2026{% else %}November 23, 2026{% endif %}</time>
+        <a class="secondary-link" href="https://www.coursera.org/account/accomplishments/verify/GELVLSLDGMVP">{% if lang == "de" %}Zertifikat verifizieren{% else %}Verify certificate{% endif %} ↗</a>
+      </div>
+    </article>
+  </div>
+</section>

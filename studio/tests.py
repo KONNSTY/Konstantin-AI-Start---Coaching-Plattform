@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 from django.contrib.auth.models import Group, User
+from django.contrib.staticfiles import finders
 from django.core import mail
 from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
@@ -32,6 +33,21 @@ class PublicSiteTests(StudioTestCase):
                     self.assertContains(response, f'<html lang="{lang}">')
                     self.assertIn("frame-ancestors 'none'", response.headers["Content-Security-Policy"])
                     self.assertEqual(response.headers["X-Robots-Tag"], "noindex, nofollow")
+
+    def test_certificate_gallery_has_original_images_and_verification_links(self):
+        certificates = {
+            "claude-code": "89NXYNC2WMOK",
+            "google-prompts": "I63P7RD7ON84",
+            "azure-generative-ai": "GELVLSLDGMVP",
+        }
+        for lang in ("de", "en"):
+            response = self.client.get(reverse(f"{lang}:certificates"))
+            self.assertContains(response, 'class="certificate-card"', count=3)
+            for image_name, credential_id in certificates.items():
+                path = f"studio/images/certificates/{image_name}.png"
+                self.assertIsNotNone(finders.find(path))
+                self.assertContains(response, path)
+                self.assertContains(response, f"/accomplishments/verify/{credential_id}")
 
     @override_settings(SITE_URL="https://academy.example", INDEXABLE=True)
     def test_indexable_routes_have_canonical_reciprocal_alternates_and_sitemap(self):

@@ -1,8 +1,13 @@
 {% extends "studio/base.html" %}
+{% load static %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'studio/certificates.css' %}">{% endblock %}
 {% block content %}
 <section class="interior section"><div class="wrap prose">
   <a class="secondary-link" href="{{ paths.home }}#about">← {{ copy.about }}</a><h1>{{ heading }}</h1>
   <p>{% if lang == "de" %}Meine Weiterbildung verbindet Spieleentwicklung, Animation und visuelle Effekte. Das hilft mir im Unterricht, wenn aus Code etwas Spielbares werden soll.{% else %}My training spans game development, animation and visual effects. Each comes in useful when we turn a bit of code into something playable.{% endif %}</p>
+</div><div class="wrap">
+  {% include "studio/certificate_gallery.html" %}
+</div><div class="wrap prose">
   <ul class="credential-list">
     <li><strong>CG Spectrum</strong><span>3D Animator Specialization Industry Certificate</span></li>
     <li><strong>CG Spectrum</strong><span>Advanced Compositing in Nuke · Foundations of VFX</span></li>
