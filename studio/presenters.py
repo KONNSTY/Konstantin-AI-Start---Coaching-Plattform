@@ -23,6 +23,7 @@ def course_data(key, lang):
         summary=summary,
         intro=intro,
         topics=topics,
+        work_examples=data["work_examples"][lang],
         url=local_path(lang, "course", slug=slug),
         image=f"studio/images/{key}.webp",
     )

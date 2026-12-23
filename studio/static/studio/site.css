@@ -783,6 +783,15 @@ details[open] .plus::after {
 .course-content h2 {
   margin-bottom: 1.25rem;
 }
+.course-work {
+  margin-block: clamp(2.5rem, 6vw, 4.5rem) 1.5rem;
+}
+.course-work-tools {
+  color: var(--dark-muted);
+  font-size: 0.9rem;
+  font-weight: 650;
+  margin-bottom: 0.4rem;
+}
 .topic {
   border-top: 1px solid #9593a1;
   padding-block: 1rem;

@@ -233,6 +233,54 @@ EN = {
 COURSES = {
     "software": {
         "tag": "Fullstack · AI Engineering",
+        "work_examples": {
+            "de": (
+                (
+                    "Internes Freigabeportal bauen",
+                    "Figma · Django · Grok Build (Cursor)",
+                    "Entwirf in Figma, wie Mitarbeitende einen Antrag stellen und Teamleitungen ihn freigeben. "
+                    "Setze den Ablauf in Django um. Lass Grok Build Tests vorschlagen und prüfe damit, "
+                    "ob Mitarbeitende nur ihre eigenen Anträge sehen.",
+                ),
+                (
+                    "Supportanfragen vorsortieren",
+                    "Python · FastAPI · Microsoft Foundry",
+                    "Baue mit FastAPI eine Schnittstelle, die eine anonymisierte Anfrage an ein Modell "
+                    "in Microsoft Foundry schickt. Das Modell schlägt „Rechnung“ oder „Technik“ vor. "
+                    "Unklare Fälle landen zur Prüfung beim Supportteam.",
+                ),
+                (
+                    "Bestellstatus an ein Dashboard liefern",
+                    "Node.js · Express.js",
+                    "Baue eine Express-Schnittstelle, über die ein internes Dashboard den Bestellstatus "
+                    "abrufen kann. Probiere mit Testdaten aus, was das Dashboard bei einer unbekannten "
+                    "Bestellnummer und bei einem Ausfall des Shops anzeigt.",
+                ),
+            ),
+            "en": (
+                (
+                    "Build an internal approvals portal",
+                    "Figma · Django · Grok Build (Cursor)",
+                    "Prototype how staff submit a request and managers approve it in Figma, then build "
+                    "the flow in Django. Ask Grok Build to draft tests and check that staff can see only "
+                    "their own requests.",
+                ),
+                (
+                    "Triage support tickets",
+                    "Python · FastAPI · Microsoft Foundry",
+                    "Build a FastAPI endpoint that sends an anonymised ticket to a model in Microsoft "
+                    "Foundry. The model suggests billing or technical support. Unclear cases go to "
+                    "the support team for review.",
+                ),
+                (
+                    "Show order status on a dashboard",
+                    "Node.js · Express.js",
+                    "Build an Express endpoint that an internal dashboard can use to fetch order status. "
+                    "Use sample data to check what the dashboard shows when an order ID is unknown "
+                    "or the shop is offline.",
+                ),
+            ),
+        },
         "de": (
             "KI-gestützte Softwareentwicklung",
             "ki-softwareentwicklung",
@@ -276,6 +324,38 @@ COURSES = {
     },
     "unity": {
         "tag": "Unity · C# · Game Development",
+        "work_examples": {
+            "de": (
+                (
+                    "Einen Prototyp für ein Kundengespräch bauen",
+                    "Unity · C# · Grok Build (Cursor)",
+                    "Setze in Unity einen kurzen virtuellen Rundgang um. Lass Grok Build eine erste "
+                    "C#-Interaktion für Infopunkte vorschlagen und prüfe im Editor, ob sie mit Maus und "
+                    "Tastatur funktioniert, bevor du den Prototyp vorführst.",
+                ),
+                (
+                    "Eine Spieloberfläche vor der Umsetzung testen",
+                    "Figma · Unity",
+                    "Entwirf Startmenü, Pause und Neustart als klickbaren Figma-Prototyp. Lass jemanden "
+                    "die drei Schritte ausprobieren und übertrage die verständlichere Variante in Unity.",
+                ),
+            ),
+            "en": (
+                (
+                    "Build a prototype for a client meeting",
+                    "Unity · C# · Grok Build (Cursor)",
+                    "Create a short virtual walkthrough in Unity. Ask Grok Build to draft a C# "
+                    "interaction for points of interest, then test it in the editor with a mouse "
+                    "and keyboard before you demo it.",
+                ),
+                (
+                    "Test a game interface before building it",
+                    "Figma · Unity",
+                    "Make a clickable Figma prototype for starting, pausing and restarting a game. "
+                    "Ask someone to try all three steps, then build the clearer version in Unity.",
+                ),
+            ),
+        },
         "de": (
             "KI Game Development in Unity",
             "unity-ki-game-development",
@@ -319,6 +399,40 @@ COURSES = {
     },
     "workflow": {
         "tag": "Prompt Engineering · Automation",
+        "work_examples": {
+            "de": (
+                (
+                    "Einen Wochenreport vorbereiten",
+                    "Python · Grok Build (Cursor)",
+                    "Führe mehrere CSV-Exporte mit einem Python-Skript zusammen. Lass Grok Build "
+                    "den ersten Entwurf schreiben. Prüfe an einem Beispielreport, ob Summen "
+                    "stimmen und fehlende Werte sichtbar bleiben.",
+                ),
+                (
+                    "Eine Kampagnenseite im Team abstimmen",
+                    "Figma · Prompt Engineering",
+                    "Erzeuge aus einem freigegebenen Briefing zwei Textvarianten. Setze beide in "
+                    "Figma in denselben Seitenentwurf ein, damit das Team die Texte im Layout "
+                    "vergleichen und eine Variante zur Umsetzung freigeben kann.",
+                ),
+            ),
+            "en": (
+                (
+                    "Prepare a weekly report",
+                    "Python · Grok Build (Cursor)",
+                    "Use a Python script to combine several CSV exports. Ask Grok Build for a first "
+                    "draft, then check a sample report to make sure the totals add up and missing "
+                    "values are visible.",
+                ),
+                (
+                    "Review a campaign page with your team",
+                    "Figma · Prompt Engineering",
+                    "Use an approved brief to draft two versions of the copy. Put both into the "
+                    "same Figma layout so the team can compare them in context and approve a "
+                    "version to build.",
+                ),
+            ),
+        },
         "de": (
             "KI-Workflows & Prompt Engineering",
             "ki-workflows-prompt-engineering",

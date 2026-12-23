@@ -15,6 +15,16 @@
   <div class="wrap course-content">
     <h2>{% if lang == "de" %}Das probieren wir im Unterricht aus{% else %}What we’ll try in the lessons{% endif %}</h2>
     {% for heading,body in course.topics %}<div class="topic"><h3>{{ heading }}</h3><p>{{ body }}</p></div>{% endfor %}
+    <section class="course-work" aria-labelledby="course-work-heading">
+      <h2 id="course-work-heading">{% if lang == "de" %}Praxisbeispiele für den Beruf{% else %}Examples from the workplace{% endif %}</h2>
+      {% for heading,tools,body in course.work_examples %}
+      <article class="topic">
+        <h3>{{ heading }}</h3>
+        <p class="course-work-tools">{{ tools }}</p>
+        <p>{{ body }}</p>
+      </article>
+      {% endfor %}
+    </section>
     <p>{{ copy.course_intro }}</p>
     <div class="actions"><a class="button button-dark" href="{{ paths.booking }}?course={{ course.key }}">{{ copy.book }} ↗</a><a href="{{ paths.home }}#plans">{% if lang == "de" %}Stundenmodelle{% else %}Lesson plans{% endif %} ↗</a></div>
   </div>
