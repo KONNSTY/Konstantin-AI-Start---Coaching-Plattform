@@ -23,6 +23,7 @@ class PublicSiteTests(StudioTestCase):
                 ("home", {}),
                 ("course", {"slug": course_slug}),
                 ("certificates", {}),
+                ("careers", {}),
                 ("booking", {}),
                 ("legal", {"document": "privacy"}),
             ):
@@ -33,6 +34,16 @@ class PublicSiteTests(StudioTestCase):
                     self.assertContains(response, f'<html lang="{lang}">')
                     self.assertIn("frame-ancestors 'none'", response.headers["Content-Security-Policy"])
                     self.assertEqual(response.headers["X-Robots-Tag"], "noindex, nofollow")
+
+    def test_career_guide_has_fields_courses_faq_and_locale_switch(self):
+        for lang, alternate in (("de", "en"), ("en", "de")):
+            route = reverse(f"{lang}:careers")
+            response = self.client.get(route)
+            self.assertContains(response, 'class="career-field-card"', count=9)
+            self.assertContains(response, 'name="career-faq"', count=6)
+            self.assertContains(response, reverse(f"{alternate}:careers"))
+            self.assertContains(response, "Digital Marketing Specialist")
+            self.assertContains(self.client.get(reverse(f"{lang}:home")), route)
 
     def test_certificate_gallery_has_original_images_and_verification_links(self):
         certificates = {
@@ -60,6 +71,8 @@ class PublicSiteTests(StudioTestCase):
         self.assertNotIn("X-Robots-Tag", response.headers)
         self.assertContains(self.client.get(english), f'hreflang="de" href="https://academy.example{german}"')
         self.assertContains(self.client.get("/sitemap.xml"), f"<loc>https://academy.example{german}</loc>")
+        self.assertContains(self.client.get("/sitemap.xml"), reverse("de:careers"))
+        self.assertContains(self.client.get("/sitemap.xml"), reverse("en:careers"))
         self.assertNotContains(self.client.get("/sitemap.xml"), "checkout")
         self.assertContains(self.client.get("/robots.txt"), "Sitemap: https://academy.example/sitemap.xml")
 

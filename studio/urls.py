@@ -33,6 +33,7 @@ def localized_urls(lang):
         route(f"{account}/logout/", views.logout_view, "logout"),
         route(f"{legal}/<slug:document>/", public_views.legal, "legal"),
         route(f"{certificates}/", public_views.certificates, "certificates"),
+        route("karrierewege/" if lang == "de" else "career-paths/", public_views.careers, "careers"),
         route(f"{cancel}/", views.notice, "cancel", kind="cancel"),
         route(f"{withdraw}/", views.notice, "withdraw", kind="withdraw"),
         route("contract-receipt/", views.notice_received, "notice_received"),

@@ -938,7 +938,7 @@ details[open] .plus::after {
     gap: 0.55rem;
   }
 }
-@media (max-width: 55rem) {
+@media (max-width: 61rem) {
   .nav-inner {
     flex-wrap: wrap;
     min-height: 4.5rem;

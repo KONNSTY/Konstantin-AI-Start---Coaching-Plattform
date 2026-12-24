@@ -1,0 +1,53 @@
+{% extends "studio/base.html" %}{% load static %}
+{% block scripts %}<link rel="stylesheet" href="{% static 'studio/careers.css' %}">{% endblock %}
+{% block content %}
+<section class="career-hero section">
+  <div class="wrap career-hero-layout">
+    <div>
+      <a class="secondary-link" href="{{ paths.home }}">← {{ copy.back }}</a>
+      <h1>{{ guide.headline }}</h1>
+      <p>{{ guide.intro }}</p>
+      <div class="actions">
+        <a class="button" href="#career-fields">{{ guide.explore }} <span aria-hidden="true">↓</span></a>
+        <a class="secondary-link" href="{{ paths.booking }}">{{ copy.book }} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <img src="{% static 'studio/images/engineering-studio-720.jpg' %}" srcset="{% static 'studio/images/engineering-studio-720.jpg' %} 720w, {% static 'studio/images/engineering-studio-1200.jpg' %} 1200w" sizes="(max-width: 760px) 90vw, 40vw" width="1200" height="900" alt="">
+  </div>
+</section>
+<section class="career-fields section" id="career-fields" aria-labelledby="fields-heading">
+  <div class="wrap">
+    <div class="section-heading"><h2 id="fields-heading">{{ guide.fields_title }}</h2><p>{{ guide.fields_intro }}</p></div>
+    <div class="career-field-grid">
+      {% for field in fields %}
+      <article class="career-field-card">
+        <h3>{{ field.title }}</h3>
+        <div class="career-role-list">
+          <h4>{{ guide.roles_label }}</h4>
+          <ul>{% for role in field.roles %}<li>{{ role }}</li>{% endfor %}</ul>
+        </div>
+        <div class="career-project"><h4>{{ guide.project_label }}</h4><p>{{ field.project }}</p></div>
+        <p class="career-course"><strong>{{ guide.course_label }}</strong><a class="secondary-link" href="{{ field.course.url }}">{{ field.course.title }} <span aria-hidden="true">↗</span></a></p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="career-roadmap section" aria-labelledby="roadmap-heading">
+  <div class="wrap">
+    <h2 id="roadmap-heading">{{ guide.steps_title }}</h2>
+    <ol class="career-steps">
+      {% for title,body in guide.steps %}<li><h3>{{ title }}</h3><p>{{ body }}</p></li>{% endfor %}
+    </ol>
+  </div>
+</section>
+<section class="section faq-section" aria-labelledby="career-faq-heading">
+  <div class="wrap faq-grid">
+    <h2 id="career-faq-heading">{{ guide.faq_title }}</h2>
+    <div>{% for question,answer in guide.faq %}<details name="career-faq"><summary><span>{{ question }}</span><span class="plus" aria-hidden="true"></span></summary><p>{{ answer }}</p></details>{% endfor %}</div>
+  </div>
+</section>
+<section class="final-section">
+  <div class="wrap final-grid"><div><h2>{{ guide.cta_title }}</h2><p>{{ guide.cta_body }}</p></div><a class="button button-dark" href="{{ paths.booking }}">{{ copy.book }} <span aria-hidden="true">↗</span></a></div>
+</section>
+{% endblock %}

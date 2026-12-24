@@ -45,6 +45,7 @@ def page(request, lang, template, *, title="", description="", public=False, alt
             "cancel",
             "withdraw",
             "certificates",
+            "careers",
             "checkout",
             "notice_download",
         )

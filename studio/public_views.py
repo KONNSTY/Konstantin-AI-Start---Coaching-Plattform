@@ -3,6 +3,7 @@ from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_http_methods
 
+from .career_content import CAREERS
 from .content import COURSES, DE, EN
 from .legal import LEGAL, OPERATOR
 from .payments import display_price
@@ -66,6 +67,26 @@ def legal(request, lang, document):
     )
 
 
+@require_http_methods(["GET", "HEAD"])
+def careers(request, lang):
+    guide = CAREERS[lang]
+    fields = [
+        dict(title=title, roles=roles, project=project, course=course_data(course, lang))
+        for title, roles, project, course in guide["fields"]
+    ]
+    return page(
+        request,
+        lang,
+        "careers",
+        public=True,
+        title=f"{guide['title']} | Konstantin AI Start",
+        description=guide["description"],
+        alternate=local_path("en" if lang == "de" else "de", "careers"),
+        guide=guide,
+        fields=fields,
+    )
+
+
 def certificates(request, lang):
     german = lang == "de"
     title = "Zertifikate & Weiterbildung" if german else "Certificates & training"
@@ -90,7 +111,7 @@ def robots(request):
 def sitemap(request):
     if not settings.INDEXABLE:
         raise Http404
-    pairs = [(local_path("de", name), local_path("en", name)) for name in ("home", "certificates")]
+    pairs = [(local_path("de", name), local_path("en", name)) for name in ("home", "certificates", "careers")]
     pairs.extend((course_data(key, "de")["url"], course_data(key, "en")["url"]) for key in COURSES)
     return render(
         request,

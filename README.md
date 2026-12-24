@@ -18,6 +18,8 @@ Bei einem iCloud-Ordner lässt sich die virtuelle Umgebung lokal halten. Vor `uv
 
 ## Bedienung
 
+- Der zweisprachige Karrierewegweiser (`/karrierewege/` und `/en/career-paths/`) zeigt neun Berufsfelder, Übungsprojekte, passende Kurse und ein FAQ für Quereinsteiger.
+
 - Die zweisprachige Zertifikatsseite zeigt die Originalnachweise von Coursera als responsive Galerie. Jede Vorschau führt zum Originalzertifikat; die Verifizierungslinks führen zur offiziellen Kursbestätigung.
 
 - Terminanfragen und Vertragserklärungen sind im Django-Admin sichtbar. Zuerst `uv run python manage.py createsuperuser` ausführen. Zur Vorschau werden keine Bestätigungsmails verschickt. Eine Vertragserklärung hat immer einen Textbeleg zum Herunterladen. Wenn SMTP konfiguriert ist, verschickt Django die Bestätigung nach dem Speichern. Fehlgeschlagene Bestätigungen kannst du mit `uv run python manage.py retry_notice_confirmations` erneut senden. Den Befehl jeweils in einem einzelnen Wartungsjob ausführen.
