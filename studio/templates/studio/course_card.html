@@ -1,11 +1,12 @@
 {% load static %}
 <article class="course-card course-{{ course.key }}">
   <a href="{{ course.url }}">
-    <div class="course-art"><img src="{% static course.image %}" width="494" height="614" loading="lazy" alt="" data-picture-motion></div>
+    <div class="course-art"><img src="{% static course.image %}" width="{{ course.image_width }}" height="{{ course.image_height }}" loading="lazy" alt="" data-picture-motion></div>
     <div class="course-copy">
       <p class="eyebrow">{{ course.tag }}</p>
       <h3>{{ course.title }}</h3>
       <p>{{ course.summary }}</p>
+      {% if course.notice %}<small class="course-notice">{{ course.notice }}</small>{% endif %}
       <span class="card-link">{{ copy.course_more }} <span aria-hidden="true">↗</span></span>
     </div>
   </a>

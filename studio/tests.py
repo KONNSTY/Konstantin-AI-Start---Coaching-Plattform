@@ -7,6 +7,7 @@ from django.core.cache import cache
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
+from .content import COURSES
 from .models import ContractNotice, LessonRequest
 from .payments import CheckoutUnavailable, start_checkout
 
@@ -34,6 +35,32 @@ class PublicSiteTests(StudioTestCase):
                     self.assertContains(response, f'<html lang="{lang}">')
                     self.assertIn("frame-ancestors 'none'", response.headers["Content-Security-Policy"])
                     self.assertEqual(response.headers["X-Robots-Tag"], "noindex, nofollow")
+
+    @override_settings(SITE_URL="https://academy.example", INDEXABLE=True)
+    def test_new_courses_are_available_in_both_languages(self):
+        sitemap = self.client.get("/sitemap.xml")
+        for lang, alternate in (("de", "en"), ("en", "de")):
+            home = self.client.get(reverse(f"{lang}:home"))
+            self.assertContains(home, 'class="course-card course-', count=5)
+            for key in ("creative", "office"):
+                course = COURSES[key]
+                title, slug = course[lang][:2]
+                url = reverse(f"{lang}:course", kwargs={"slug": slug})
+                alternate_url = reverse(f"{alternate}:course", kwargs={"slug": course[alternate][1]})
+                with self.subTest(lang=lang, course=key):
+                    self.assertContains(home, title)
+                    self.assertContains(home, url)
+                    response = self.client.get(url)
+                    self.assertContains(response, title)
+                    self.assertContains(response, alternate_url)
+                    self.assertContains(response, f"?course={key}")
+                    self.assertContains(sitemap, url)
+                    self.assertIsNotNone(finders.find(f"studio/images/{course['image'][0]}"))
+                    booking = self.client.get(reverse(f"{lang}:booking"), {"course": key})
+                    self.assertContains(booking, f'<option value="{key}" selected>')
+                    if key == "office":
+                        for page in (home, response, booking):
+                            self.assertContains(page, course["notice"][lang])
 
     def test_career_guide_has_fields_courses_faq_and_locale_switch(self):
         for lang, alternate in (("de", "en"), ("en", "de")):
@@ -82,6 +109,21 @@ class PublicSiteTests(StudioTestCase):
 
 
 class BookingTests(StudioTestCase):
+    def test_new_courses_can_be_requested(self):
+        for key in ("creative", "office"):
+            response = self.client.post(
+                reverse("de:booking"),
+                {
+                    "name": "QA Learner",
+                    "email": "qa@example.test",
+                    "course": key,
+                    "hours": "open",
+                    "audience": "adult",
+                },
+            )
+            self.assertRedirects(response, reverse("de:booking_received"))
+            self.assertTrue(LessonRequest.objects.filter(course=key, language="de").exists())
+
     def test_request_for_minor_is_saved_with_course_and_plan(self):
         response = self.client.post(
             reverse("de:booking"),

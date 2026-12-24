@@ -61,7 +61,7 @@ CAREERS = {
                 "Marketing & Kommunikation",
                 ("Digital Marketing Specialist", "Content Manager", "SEO Specialist", "Campaign Manager"),
                 "Erstelle eine Kampagne aus einem realistischen Briefing und prüfe Tonalität, Quellen und Zielgruppenansprache.",
-                "workflow",
+                "office",
             ),
             (
                 "Vertrieb & Kundenservice",
@@ -72,7 +72,7 @@ CAREERS = {
                     "Support Specialist",
                 ),
                 "Entwirf einen Ablauf für Kundenanfragen mit menschlicher Freigabe und nachvollziehbaren Antworten.",
-                "workflow",
+                "office",
             ),
             (
                 "Büro, HR & Verwaltung",
@@ -83,7 +83,7 @@ CAREERS = {
                     "Executive Assistant",
                 ),
                 "Wandle anonymisierte Besprechungsnotizen in eine überprüfbare Aufgabenliste und einen Wochenbericht um.",
-                "workflow",
+                "office",
             ),
             (
                 "Business, Finanzen & Operations",
@@ -105,7 +105,7 @@ CAREERS = {
                     "Multimedia Designer",
                 ),
                 "Entwickle ein visuelles Konzept und einen klickbaren Prototyp; prüfe Nutzbarkeit und Bildrechte.",
-                "software",
+                "creative",
             ),
             (
                 "Daten & Analyse",
@@ -133,7 +133,7 @@ CAREERS = {
                     "AI Governance Analyst",
                 ),
                 "Plane einen KI-Piloten mit Anforderungen, Qualitätskriterien, Risiken und menschlicher Freigabe.",
-                "workflow",
+                "office",
             ),
             (
                 "Games, 3D & Simulation",
@@ -203,7 +203,7 @@ CAREERS = {
                 "Marketing & Communications",
                 ("Digital Marketing Specialist", "Content Manager", "SEO Specialist", "Campaign Manager"),
                 "Create a campaign from a realistic brief and check its tone, sources and audience fit.",
-                "workflow",
+                "office",
             ),
             (
                 "Sales & Customer Service",
@@ -214,7 +214,7 @@ CAREERS = {
                     "Support Specialist",
                 ),
                 "Design a customer enquiry workflow with human approval and traceable responses.",
-                "workflow",
+                "office",
             ),
             (
                 "Office, HR & Administration",
@@ -225,7 +225,7 @@ CAREERS = {
                     "Executive Assistant",
                 ),
                 "Turn anonymized meeting notes into a verifiable task list and weekly report.",
-                "workflow",
+                "office",
             ),
             (
                 "Business, Finance & Operations",
@@ -247,7 +247,7 @@ CAREERS = {
                     "Multimedia Designer",
                 ),
                 "Develop a visual concept and clickable prototype; check usability and image rights.",
-                "software",
+                "creative",
             ),
             (
                 "Data & Analytics",
@@ -275,7 +275,7 @@ CAREERS = {
                     "AI Governance Analyst",
                 ),
                 "Plan an AI pilot with requirements, quality criteria, risks and human approval.",
-                "workflow",
+                "office",
             ),
             (
                 "Games, 3D & Simulation",

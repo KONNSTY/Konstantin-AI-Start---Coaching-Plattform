@@ -6,9 +6,10 @@
       <a class="secondary-link" href="{{ paths.home }}#courses">← {{ copy.courses }}</a>
       <p class="eyebrow">{{ course.tag }}</p>
       <h1>{{ course.title }}</h1><p>{{ course.intro }}</p>
+      {% if course.notice %}<small class="course-notice">{{ course.notice }}</small>{% endif %}
       <a class="button" href="{{ paths.booking }}?course={{ course.key }}">{{ copy.book }} <span aria-hidden="true">↗</span></a>
     </div>
-    <img src="{% static course.image %}" width="494" height="614" fetchpriority="high" alt="">
+    <img src="{% static course.image %}" width="{{ course.image_width }}" height="{{ course.image_height }}" fetchpriority="high" alt="">
   </div>
 </section>
 <section class="section courses">

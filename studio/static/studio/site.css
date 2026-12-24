@@ -410,6 +410,18 @@ p {
   grid-auto-flow: dense;
   gap: clamp(0.85rem, 2vw, 1.5rem);
 }
+@media (min-width: 47.51rem) {
+  #courses .course-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #courses .course-card {
+    grid-column: span 2;
+  }
+  #courses .course-card:nth-child(4):nth-last-child(2),
+  #courses .course-card:nth-child(5):last-child {
+    grid-column: span 3;
+  }
+}
 .course-card {
   --course-color: var(--lime);
   background: var(--white);
@@ -423,6 +435,22 @@ p {
 }
 .course-workflow {
   --course-color: var(--salmon);
+}
+.course-creative {
+  --course-color: #b7d9e8;
+}
+.course-office {
+  --course-color: #f1d38d;
+}
+.course-notice {
+  display: block;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--dark-muted);
+}
+.course-hero .course-notice {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
 }
 .course-card > a {
   height: 100%;
@@ -908,6 +936,7 @@ details[open] .plus::after {
 }
 .form-panel .helptext {
   color: var(--dark-muted);
+  font-size: 0.85rem;
 }
 .test-checkout {
   grid-column: 2;

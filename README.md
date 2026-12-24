@@ -18,6 +18,8 @@ Bei einem iCloud-Ordner lässt sich die virtuelle Umgebung lokal halten. Vor `uv
 
 ## Bedienung
 
+- Fünf zweisprachige Kurse: KI-gestützte Softwareentwicklung, KI-Game-Development in Unity, KI-Workflows und Prompt Engineering, Kreativarbeit mit KI sowie KI im Büro (für Personen mit vorhandenen Fachkenntnissen). Alle Kurse können über die Terminanfrage gewählt werden.
+
 - Der zweisprachige Karrierewegweiser (`/karrierewege/` und `/en/career-paths/`) zeigt neun Berufsfelder, Übungsprojekte, passende Kurse und ein FAQ für Quereinsteiger.
 
 - Die zweisprachige Zertifikatsseite zeigt die Originalnachweise von Coursera als responsive Galerie. Jede Vorschau führt zum Originalzertifikat; die Verifizierungslinks führen zur offiziellen Kursbestätigung.

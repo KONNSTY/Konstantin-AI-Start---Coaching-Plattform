@@ -36,6 +36,7 @@ class LessonForm(LocalizedForm):
             ("open", "Noch offen" if german else "Still deciding"),
             *((key, course[self.lang][0]) for key, course in COURSES.items()),
         ]
+        self.fields["course"].help_text = COURSES["office"]["notice"][self.lang]
         self.fields["hours"].choices = [
             ("open", "Erste Stunde" if german else "First lesson"),
             *((str(n), f"{n} Stunden im Monat" if german else f"{n} hours per month") for n in (4, 8, 12)),

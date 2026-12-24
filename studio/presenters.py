@@ -15,17 +15,21 @@ def local_path(lang, name, **kwargs):
 def course_data(key, lang):
     data = COURSES[key]
     title, slug, summary, intro, topics = data[lang]
+    image, width, height = data.get("image", (f"{key}.webp", 494, 615))
     return dict(
         key=key,
         tag=data["tag"],
         title=title,
         slug=slug,
         summary=summary,
+        notice=data.get("notice", {}).get(lang, ""),
         intro=intro,
         topics=topics,
         work_examples=data["work_examples"][lang],
         url=local_path(lang, "course", slug=slug),
-        image=f"studio/images/{key}.webp",
+        image=f"studio/images/{image}",
+        image_width=width,
+        image_height=height,
     )
 
 

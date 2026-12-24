@@ -8,7 +8,7 @@ LINKS = {
 
 DE = {
     "home_title": "KI für deine Karriere | Online-Unterricht mit Paul Konstantin Regler",
-    "description": "Lerne mit Paul Konstantin Regler, KI im Beruf einzusetzen. Live-Einzelunterricht zu KI-Workflows, Softwareentwicklung und Unity auf Deutsch und Englisch.",
+    "description": "Lerne mit Paul Konstantin Regler, KI im Beruf einzusetzen. Live-Einzelunterricht zu KI-Workflows, Softwareentwicklung, Unity, Kreativarbeit und KI im Büro auf Deutsch und Englisch.",
     "skip": "Zum Inhalt",
     "courses": "Kurse",
     "lessons": "Unterricht",
@@ -88,7 +88,7 @@ DE = {
     "faq": [
         (
             "Brauche ich Vorkenntnisse?",
-            "Nein. Wenn du bei null anfängst, richten wir die Werkzeuge gemeinsam ein. Wenn du bereits programmierst, können wir mit einem vorhandenen Repo und einer konkreten Aufgabe starten.",
+            "KI-Vorkenntnisse brauchst du nicht. Wenn du bei null anfängst, richten wir die Werkzeuge gemeinsam ein. Für KI im Büro solltest du bereits Fachkenntnisse in deinem jeweiligen Berufsfeld mitbringen. Wenn du bereits programmierst, können wir mit einem vorhandenen Repo und einer konkreten Aufgabe starten.",
         ),
         (
             "Kann ich die Themen wechseln?",
@@ -122,7 +122,7 @@ DE = {
 
 EN = {
     "home_title": "AI for your career | Online lessons with Paul Konstantin Regler",
-    "description": "Learn to use AI at work with Paul Konstantin Regler. Live one-to-one lessons on AI workflows, software development and Unity in English and German.",
+    "description": "Learn to use AI at work with Paul Konstantin Regler. Live one-to-one lessons on AI workflows, software development, Unity, creative work and office AI in English and German.",
     "skip": "Skip to content",
     "courses": "Courses",
     "lessons": "Lessons",
@@ -202,7 +202,7 @@ EN = {
     "faq": [
         (
             "Do I need any experience?",
-            "No. If you’re starting from scratch, we can set up the tools together. If you already code, we can start with an existing repo and a specific task.",
+            "No prior AI experience is needed. If you’re starting from scratch, we can set up the tools together. For AI in the office, you should already have expertise in your professional field. If you already code, we can start with an existing repo and a specific task.",
         ),
         (
             "Can I change topics?",
@@ -477,5 +477,183 @@ COURSES = {
                 ),
             ],
         ),
+    },
+    "creative": {
+        "image": ("creative.jpg", 640, 960),
+        "tag": "Diffusion Models · Web & Graphic Design",
+        "de": (
+            "Kreativarbeit mit KI",
+            "kreativarbeit-mit-ki",
+            "Entdecke Diffusionsmodelle, KI-Grafikdesign und Webdesign – vom ersten Konzept bis zum visuellen Entwurf.",
+            "Lerne, KI als Werkzeug in deinen kreativen Prozess einzubauen. Wir entwickeln Ideen, erzeugen und verfeinern Bilder und gestalten visuelle Konzepte für Websites, Marken oder eigene Projekte. Du bestimmst die gestalterische Richtung und prüfst die Ergebnisse.",
+            [
+                (
+                    "Diffusionsmodelle verstehen und einsetzen",
+                    "Du lernst, wie Diffusionsmodelle Bilder erzeugen, wie Bildprompts, Referenzen und Parameter das Ergebnis beeinflussen und wie du verschiedene Varianten gezielt vergleichst.",
+                ),
+                (
+                    "Webdesign mit KI",
+                    "Entwickle aus einem Briefing ein Moodboard, eine visuelle Richtung und einen Layoutentwurf. Wir arbeiten je nach Projekt mit Figma und verfügbaren KI-Designwerkzeugen und prüfen Lesbarkeit, Kontrast und responsive Gestaltung.",
+                ),
+                (
+                    "KI-Grafikdesign",
+                    "Erstelle Illustrationen, Social-Media-Grafiken oder visuelle Konzepte. Experimentiere mit Bildbearbeitung, Komposition, Farbpaletten und einem konsistenten Stil.",
+                ),
+                (
+                    "KI in deinem kreativen Arbeitsprozess",
+                    "Verbinde Ideenfindung, Bildgenerierung, Überarbeitung und Qualitätskontrolle zu einem wiederholbaren Workflow. Prüfe Nutzungsrechte, Herkunft und Eignung der KI-Ergebnisse vor der Veröffentlichung.",
+                ),
+            ],
+        ),
+        "en": (
+            "Creative work with AI",
+            "creative-work-with-ai",
+            "Explore diffusion models, AI graphic design and web design, from the first idea to a visual draft.",
+            "Learn to integrate AI into your creative process. We’ll develop ideas, generate and refine images, and create visual concepts for websites, brands or personal projects. You set the creative direction and review the results.",
+            [
+                (
+                    "Understand and use diffusion models",
+                    "Learn how diffusion models generate images, how prompts, references and parameters affect the result, and how to compare variations systematically.",
+                ),
+                (
+                    "Web design with AI",
+                    "Turn a brief into a mood board, visual direction and layout. Depending on the project, we’ll use Figma and available AI design tools, checking readability, contrast and responsive layouts.",
+                ),
+                (
+                    "AI graphic design",
+                    "Create illustrations, social media graphics or visual concepts. Experiment with image editing, composition, colour palettes and a consistent style.",
+                ),
+                (
+                    "AI in your creative workflow",
+                    "Combine ideation, image generation, revision and quality checks into a repeatable workflow. Check usage rights, provenance and suitability before publishing AI-assisted work.",
+                ),
+            ],
+        ),
+        "work_examples": {
+            "de": (
+                (
+                    "Eine visuelle Kampagne entwerfen",
+                    "Bildgenerierung · Grafikdesign",
+                    "Entwickle aus einem Briefing ein Moodboard und mehrere Bildvarianten. Wähle eine Richtung aus und verfeinere Farben und Komposition.",
+                ),
+                (
+                    "Eine Website gestalten",
+                    "Figma · KI-Designwerkzeuge",
+                    "Erstelle einen visuellen Entwurf für eine Landingpage und prüfe die Darstellung auf Desktop und Smartphone.",
+                ),
+            ),
+            "en": (
+                (
+                    "Design a visual campaign",
+                    "Image generation · Graphic design",
+                    "Turn a brief into a mood board and several image variations. Choose a direction and refine colours and composition.",
+                ),
+                (
+                    "Design a website",
+                    "Figma · AI design tools",
+                    "Create a visual draft for a landing page and review its desktop and mobile layouts.",
+                ),
+            ),
+        },
+    },
+    "office": {
+        "image": ("office.jpg", 960, 640),
+        "tag": "Marketing · Sales · HR · Product Management",
+        "notice": {
+            "de": "Hinweis zu KI im Büro: Dies ist ein KI-Anwendungskurs, kein Marketing-, Vertriebs-, HR- oder Product-Management-Fachkurs. Er richtet sich an Personen, die bereits Fachkenntnisse in ihrem jeweiligen Bereich besitzen und lernen möchten, KI-Werkzeuge gezielt im Berufsalltag einzusetzen.",
+            "en": "Note on AI in the office: This is a practical AI course, not a course in marketing, sales, HR or product management itself. It is designed for people who already have expertise in their field and want to apply AI tools effectively to their daily work.",
+        },
+        "de": (
+            "KI im Büro",
+            "ki-im-buero",
+            "Nutze KI-Werkzeuge gezielt im Marketing, Vertrieb, HR, Product Management und im Büroalltag.",
+            "Bring eine echte berufliche Aufgabe mit. Wir schauen gemeinsam, welche Schritte KI unterstützen kann, wie du passende Werkzeuge auswählst und wie du deren Ergebnisse mit deinem Fachwissen überprüfst.",
+            [
+                (
+                    "KI im Marketing",
+                    "Nutze KI für Recherche, Kampagnenentwürfe, Content-Planung und Zusammenfassungen. Prüfe Aussagen, Quellen, Markenstimme und Entwürfe vor der Freigabe.",
+                ),
+                (
+                    "KI im Vertrieb",
+                    "Setze KI für Kundenrecherche, Gesprächsvorbereitung, E-Mail-Entwürfe und die Zusammenfassung freigegebener CRM-Daten ein.",
+                ),
+                (
+                    "KI im HR",
+                    "Nutze KI zur Vorbereitung von Stellenanzeigen, Onboarding-Unterlagen, internen Dokumenten und Checklisten. Arbeite mit freigegebenen oder anonymisierten Daten; Personalentscheidungen bleiben beim Menschen.",
+                ),
+                (
+                    "KI im Product Management",
+                    "Strukturiere Feedback, formuliere erste Anforderungen und User Stories, bereite Roadmaps vor und überprüfe die Ergebnisse anhand deiner Produktziele.",
+                ),
+                (
+                    "KI im täglichen Büroalltag",
+                    "Übe mit ChatGPT, Claude, Gemini oder Microsoft Copilot, soweit verfügbar, den Umgang mit Dokumenten, Berichten, Tabellen, Präsentationen und wiederkehrenden Aufgaben. Datenschutz und menschliche Kontrolle gehören dazu.",
+                ),
+            ],
+        ),
+        "en": (
+            "AI in the office",
+            "ai-in-the-office",
+            "Apply AI tools to marketing, sales, HR, product management and everyday office work.",
+            "Bring a real task from your job. We'll identify the steps AI can support, choose suitable tools and review their outputs using your professional expertise.",
+            [
+                (
+                    "AI in marketing",
+                    "Use AI for research, campaign drafts, content planning and summaries. Review claims, sources, brand voice and drafts before approval.",
+                ),
+                (
+                    "AI in sales",
+                    "Apply AI to customer research, meeting preparation, email drafts and summaries of approved CRM data.",
+                ),
+                (
+                    "AI in HR",
+                    "Use AI to prepare job advertisements, onboarding materials, internal documents and checklists. Work with approved or anonymised data; people remain responsible for employment decisions.",
+                ),
+                (
+                    "AI in product management",
+                    "Organise feedback, draft requirements and user stories, prepare roadmaps and verify the results against your product goals.",
+                ),
+                (
+                    "AI in everyday office work",
+                    "Practise with ChatGPT, Claude, Gemini or Microsoft Copilot where available, working on documents, reports, spreadsheets, presentations and recurring tasks. Include privacy and human review.",
+                ),
+            ],
+        ),
+        "work_examples": {
+            "de": (
+                (
+                    "Kundengespräch vorbereiten",
+                    "KI-Assistent · CRM",
+                    "Erstelle aus freigegebenen Informationen einen Gesprächsleitfaden und prüfe die Fakten vor dem Termin.",
+                ),
+                (
+                    "Feedback in Anforderungen übersetzen",
+                    "KI-Assistent · Product Management",
+                    "Gruppiere anonymisiertes Nutzerfeedback und entwirf daraus User Stories, die du selbst validierst.",
+                ),
+                (
+                    "Onboarding-Unterlagen vorbereiten",
+                    "KI-Assistent · HR",
+                    "Entwirf aus freigegebenen Richtlinien eine Checkliste für neue Mitarbeitende und prüfe sie fachlich.",
+                ),
+            ),
+            "en": (
+                (
+                    "Prepare for a customer call",
+                    "AI assistant · CRM",
+                    "Create a discussion guide from approved information and verify the facts before the meeting.",
+                ),
+                (
+                    "Turn feedback into requirements",
+                    "AI assistant · Product management",
+                    "Group anonymised user feedback and draft user stories for your own validation.",
+                ),
+                (
+                    "Prepare onboarding materials",
+                    "AI assistant · HR",
+                    "Draft a checklist for new staff from approved policies and review it using your expertise.",
+                ),
+            ),
+        },
     },
 }
